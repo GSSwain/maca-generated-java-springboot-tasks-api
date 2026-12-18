@@ -1,0 +1,558 @@
+[
+  {
+    "task_id": "f2f0ace5a584",
+    "task_name": "build-a-java-21-spring-ce6e2d",
+    "task_description": "Build a Java 21 Spring Boot 3 Gradle REST API for managing projects and tasks backed by Spring Data JPA and an H2 in-memory database, with Jakarta Bean Validation, a global @RestControllerAdvice error handler, CRUD endpoints for /api/projects and /api/tasks, GET /api/projects/{id}/summary for per-project task status counts (TODO, IN_PROGRESS, DONE), PATCH /api/tasks/{id}/status?status=..., and JUnit 5 unit and MockMvc integration tests.",
+    "repo_path": "/Users/gsswain/ai-code/code/multi-agent-coding-assistant/output/maca-generated-java-springboot-tasks-api",
+    "complexity": "COMPLEX",
+    "model_override": "gemma",
+    "bootstrap_config": {
+      "framework": "Spring Boot",
+      "java_version": "21",
+      "spring_boot_version": "3",
+      "build_tool": "gradle",
+      "database": "h2",
+      "validation_framework": "jakarta-bean-validation",
+      "test_framework": "junit_5",
+      "gradle_wrapper": "Gradle 9.9.4",
+      "build_wrapper": "gradlew / gradlew.bat",
+      "gradle_version": "9.9.4"
+    },
+    "status": "completed",
+    "stage": "completed",
+    "plan_file": ".maca/build-a-java-21-spring-ce6e2d/plan.md",
+    "spec_file": ".maca/build-a-java-21-spring-ce6e2d/spec.md",
+    "generated_files": [
+      "build.gradle.kts",
+      "gradle/wrapper/gradle-wrapper.properties",
+      "gradlew",
+      "gradlew.bat",
+      "settings.gradle.kts",
+      "src/main/java/com/example/projectmanager/ProjectManagerApplication.java",
+      "src/main/java/com/example/projectmanager/controller/ProjectController.java",
+      "src/main/java/com/example/projectmanager/controller/TaskController.java",
+      "src/main/java/com/example/projectmanager/dto/ProjectRequest.java",
+      "src/main/java/com/example/projectmanager/dto/ProjectResponse.java",
+      "src/main/java/com/example/projectmanager/dto/ProjectSummaryResponse.java",
+      "src/main/java/com/example/projectmanager/dto/TaskRequest.java",
+      "src/main/java/com/example/projectmanager/dto/TaskResponse.java",
+      "src/main/java/com/example/projectmanager/dto/TaskStatusUpdateRequest.java",
+      "src/main/java/com/example/projectmanager/exception/GlobalExceptionHandler.java",
+      "src/main/java/com/example/projectmanager/exception/ResourceNotFoundException.java",
+      "src/main/java/com/example/projectmanager/model/Project.java",
+      "src/main/java/com/example/projectmanager/model/Task.java",
+      "src/main/java/com/example/projectmanager/model/TaskStatus.java",
+      "src/main/java/com/example/projectmanager/repository/ProjectRepository.java",
+      "src/main/java/com/example/projectmanager/repository/TaskRepository.java",
+      "src/main/java/com/example/projectmanager/service/ProjectService.java",
+      "src/main/java/com/example/projectmanager/service/TaskService.java",
+      "src/main/resources/application.yml",
+      "src/test/java/com/example/projectmanager/controller/ProjectControllerIntegrationTest.java",
+      "src/test/java/com/example/projectmanager/controller/TaskControllerIntegrationTest.java",
+      "src/test/java/com/example/projectmanager/repository/ProjectRepositoryTest.java",
+      "src/test/java/com/example/projectmanager/repository/TaskRepositoryTest.java",
+      "src/test/java/com/example/projectmanager/service/ProjectServiceTest.java",
+      "src/test/java/com/example/projectmanager/service/TaskServiceTest.java"
+    ],
+    "created_at": "2026-12-18T05:13:43Z",
+    "updated_at": "2026-12-18T22:47:07Z",
+    "updated_at_ts": 1797634027.855382,
+    "tech_context": {
+      "is_greenfield": true,
+      "language": "",
+      "language_version": "21",
+      "framework": "Spring Boot",
+      "framework_version": "3",
+      "build_tool": "gradle",
+      "build_tool_version": "9.9.4",
+      "build_wrapper": "gradlew / gradlew.bat",
+      "package_manager": "",
+      "bundler": "",
+      "test_framework": "junit_5",
+      "required_build_files": [
+        "build.gradle.kts",
+        "settings.gradle.kts",
+        "gradlew",
+        "gradlew.bat",
+        "gradle/wrapper/gradle-wrapper.properties"
+      ],
+      "build_commands": [
+        "./gradlew build",
+        "./gradlew test"
+      ],
+      "build_requirements": [
+        "Generate complete Gradle build files (`build.gradle.kts` and `settings.gradle.kts`) configured for the target language/runtime version (Gradle 9.9.4).",
+        "When configuring JUnit 5 (`useJUnitPlatform()`) on Gradle 8+/9+, explicitly declare `testRuntimeOnly(\"org.junit.platform:junit-platform-launcher\")` (Kotlin DSL) or `testRuntimeOnly 'org.junit.platform:junit-platform-launcher'` (Groovy DSL) so the Gradle test executor can load the JUnit Platform.",
+        "Include full Gradle Wrapper setup: executable Unix `gradlew`, Windows `gradlew.bat`, and `gradle/wrapper/gradle-wrapper.properties` pinning the distributionUrl to the resolved Gradle version (and document generating/refreshing `gradle/wrapper/gradle-wrapper.jar` via `gradle wrapper` if binary jar is not checked in).",
+        "Ensure `./gradlew test` and `./gradlew build` work cleanly from the repository root with standard `src/main/...` and `src/test/...` directory layouts."
+      ],
+      "versions": {
+        "spring-boot": {
+          "version": "3",
+          "release_date": "2026-12-17"
+        },
+        "java": {
+          "version": "21",
+          "lts_version": "25",
+          "release_date": "2023-10-10"
+        },
+        "gradle": {
+          "version": "9.9.4",
+          "release_date": "2026-12-10"
+        },
+        "maven": {
+          "version": "3.10.3",
+          "release_date": "2026-12-10"
+        },
+        "h2": {
+          "version": "2.5.252",
+          "release_date": "2026-09-26"
+        },
+        "jakarta-validation": {
+          "version": "3.1.1",
+          "release_date": "2025-10-22"
+        }
+      },
+      "bootstrap_config": {
+        "framework": "Spring Boot",
+        "java_version": "21",
+        "spring_boot_version": "3",
+        "build_tool": "gradle",
+        "database": "h2",
+        "validation_framework": "jakarta-bean-validation",
+        "test_framework": "junit_5",
+        "gradle_wrapper": "Gradle 9.9.4",
+        "build_wrapper": "gradlew / gradlew.bat",
+        "gradle_version": "9.9.4"
+      },
+      "official_sources": [
+        {
+          "title": "Spring Boot Official Docs (maven registry)",
+          "url": "https://repo1.maven.org/maven2/org/springframework/boot/spring-boot-starter-parent/maven-metadata.xml",
+          "domain": "repo1.maven.org",
+          "version": "4.2.1",
+          "release_date": "2026-12-17"
+        },
+        {
+          "title": "Spring Boot Official Docs",
+          "url": "https://docs.spring.io/spring-boot/",
+          "domain": "docs.spring.io",
+          "version": "4.2.1",
+          "release_date": "2026-12-17"
+        },
+        {
+          "title": "OpenJDK & Oracle Java Docs (adoptium_java registry)",
+          "url": "https://api.adoptium.net/v3/info/available_releases",
+          "domain": "api.adoptium.net",
+          "version": "27",
+          "release_date": ""
+        },
+        {
+          "title": "OpenJDK & Oracle Java Docs",
+          "url": "https://docs.oracle.com/en/java/",
+          "domain": "docs.oracle.com",
+          "version": "27"
+        },
+        {
+          "title": "Gradle Official Docs (gradle registry)",
+          "url": "https://services.gradle.org/versions/current",
+          "domain": "services.gradle.org",
+          "version": "9.9.4",
+          "release_date": "2026-12-10"
+        },
+        {
+          "title": "Gradle Official Docs",
+          "url": "https://docs.gradle.org/",
+          "domain": "docs.gradle.org",
+          "version": "9.9.4",
+          "release_date": "2026-12-10"
+        },
+        {
+          "title": "Apache Maven Official Docs (maven registry)",
+          "url": "https://repo1.maven.org/maven2/org/apache/maven/apache-maven/maven-metadata.xml",
+          "domain": "repo1.maven.org",
+          "version": "3.10.3",
+          "release_date": "2026-12-10"
+        },
+        {
+          "title": "Apache Maven Official Docs",
+          "url": "https://maven.apache.org/guides/",
+          "domain": "maven.apache.org",
+          "version": "3.10.3",
+          "release_date": "2026-12-10"
+        },
+        {
+          "title": "H2 Database (maven registry)",
+          "url": "https://repo1.maven.org/maven2/com/h2database/h2/maven-metadata.xml",
+          "domain": "repo1.maven.org",
+          "version": "2.5.252",
+          "release_date": "2026-09-26"
+        },
+        {
+          "title": "Jakarta Bean Validation (maven registry)",
+          "url": "https://repo1.maven.org/maven2/jakarta/validation/jakarta.validation-api/maven-metadata.xml",
+          "domain": "repo1.maven.org",
+          "version": "3.1.1",
+          "release_date": "2025-10-22"
+        }
+      ],
+      "knowledge_cache_hits": [
+        "spring-boot",
+        "java",
+        "gradle",
+        "maven",
+        "h2",
+        "jakarta-validation"
+      ],
+      "compatibility": {
+        "compatible": true,
+        "checked_via": "web_research",
+        "compatible_build_tool_version": "9.9.4",
+        "issues": [],
+        "recommended_adjustments": {},
+        "notes": [
+          "Spring Boot 3.x is fully compatible with Java 21.",
+          "Gradle 9.9.4 supports Java 21 and is compatible with Spring Boot 3.x.",
+          "Jakarta Bean Validation 3.1.1 is the standard for Spring Boot 3.x.",
+          "H2 2.5.252 and JUnit 5 are standard compatible components for this stack."
+        ]
+      }
+    },
+    "model_coverage": {
+      "model_id": "gemma4:12b-it-q4_K_M",
+      "model_knowledge_cutoff": "2026-12-07",
+      "needs_examples": true,
+      "post_cutoff_technologies": [
+        "gradle 9.9.4",
+        "maven 3.10.3",
+        "spring-boot 3"
+      ],
+      "uncertain_technologies": [],
+      "covered_technologies": [
+        "h2 2.5.252",
+        "jakarta-validation 3.1.1",
+        "java 21"
+      ],
+      "reason": "Model 'gemma4:12b-it-q4_K_M' (cutoff: 2026-12-07) predates target tech release(s): gradle 9.9.4, maven 3.10.3, spring-boot 3. Injecting official version-specific examples.",
+      "examples_injected": true
+    },
+    "version_examples": {
+      "plan": "[Gradle 9.9.4] Gradle 9.9.4 configuration using Kotlin DSL. Requires explicit JUnit Platform Launcher for Gradle 8+ compatibility. Standard directory layout: src/main/kotlin and src/test/kotlin.\n[Apache Maven 3.10.3] ```json\n{\n  \"spec\": \"Apache Maven 3.10.3. Standard project structure: src/main/java, src/main/resources, src/test/java. Uses Maven Wrapper (mvnw) for reproducible builds. Requires Java 8+ (standard for 3.10.x).\",\n  \"code\": \"<project xmlns=\\\"http://maven.apache.org/POM/4.0.0\\\">\\n  <modelVersion>4.0.0</modelVersion>\\n  <groupId>com.example</groupId>\\n  <artifactId>maven-3.10.3-demo</artifactId>\\n  <version>1.0.0</version>\\n  <properties>\\n    <maven.compiler.source>11</maven.compiler.source>\\n    <maven.compiler.target>11</maven.compiler.target>\\n    <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>\\n  </properties>\\n  <dependencies>\\n    <dependency>\\n      <groupId>org.junit.jupiter</groupId>\\n      <artifactId>junit-jupiter-api</artifactId>\\n      <version>5.9.2</version>\\n      <scope>test</scope>\\n    </dependency>\\n  </dependencies>\\n  <build>\\n    <plugins>\\n      <plugin>\\n        <groupId>org.apache.maven.plugins</groupId>\\n        <artifactId>maven-compiler-plugin</artifactId>\\n        <version>3.10.1</version>\\n      </plugin>\\n      <plugin>\\n        <groupId>org.apache.maven.plugins</groupId>\\n        <artifactId>maven-surefire-plugin</artifactId>\\\n        <version>3.0.0-M7</version>\\n      </plugin>\\n    </plugins>\\n  </build>\\n</project>\",\n  \"tests\": \"Run tests using the wrapper: ./mvnw test. Ensure JUnit 5 is configured via the surefire plugin. Standard layout: src/test/java/com/example/AppTest.java.\",\n  \"review\": \"Verify .mvn/wrapper/maven-wrapper.properties contains: \\ndistributionUrl=https://repo1.maven.org/maven2/org/apache/maven/maven-wra\n[Spring Boot 3] Follow official Spring Boot 3 APIs and idioms (https://repo1.maven.org/maven2/org/springframework/boot/spring-boot-starter-parent/maven-metadata.xml, https://docs.spring.io/spring-boot/).",
+      "spec": "[Gradle 9.9.4] Gradle 9.9.4 configuration using Kotlin DSL. Requires explicit JUnit Platform Launcher for Gradle 8+ compatibility. Standard directory layout: src/main/kotlin and src/test/kotlin.\n[Apache Maven 3.10.3] ```json\n{\n  \"spec\": \"Apache Maven 3.10.3. Standard project structure: src/main/java, src/main/resources, src/test/java. Uses Maven Wrapper (mvnw) for reproducible builds. Requires Java 8+ (standard for 3.10.x).\",\n  \"code\": \"<project xmlns=\\\"http://maven.apache.org/POM/4.0.0\\\">\\n  <modelVersion>4.0.0</modelVersion>\\n  <groupId>com.example</groupId>\\n  <artifactId>maven-3.10.3-demo</artifactId>\\n  <version>1.0.0</version>\\n  <properties>\\n    <maven.compiler.source>11</maven.compiler.source>\\n    <maven.compiler.target>11</maven.compiler.target>\\n    <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>\\n  </properties>\\n  <dependencies>\\n    <dependency>\\n      <groupId>org.junit.jupiter</groupId>\\n      <artifactId>junit-jupiter-api</artifactId>\\n      <version>5.9.2</version>\\n      <scope>test</scope>\\n    </dependency>\\n  </dependencies>\\n  <build>\\n    <plugins>\\n      <plugin>\\n        <groupId>org.apache.maven.plugins</groupId>\\n        <artifactId>maven-compiler-plugin</artifactId>\\n        <version>3.10.1</version>\\n      </plugin>\\n      <plugin>\\n        <groupId>org.apache.maven.plugins</groupId>\\n        <artifactId>maven-surefire-plugin</artifactId>\\\n        <version>3.0.0-M7</version>\\n      </plugin>\\n    </plugins>\\n  </build>\\n</project>\",\n  \"tests\": \"Run tests using the wrapper: ./mvnw test. Ensure JUnit 5 is configured via the surefire plugin. Standard layout: src/test/java/com/example/AppTest.java.\",\n  \"review\": \"Verify .mvn/wrapper/maven-wrapper.properties contains: \\ndistributionUrl=https://repo1.maven.org/maven2/org/apache/maven/maven-wra\n[Spring Boot 3] Follow official Spring Boot 3 APIs and idioms (https://repo1.maven.org/maven2/org/springframework/boot/spring-boot-starter-parent/maven-metadata.xml, https://docs.spring.io/spring-boot/).",
+      "code": "[Gradle 9.9.4] // settings.gradle.kts\nrootProject.name = \"gradle-9-9-4-demo\"\n\n// build.gradle.kts\nplugins {\n    kotlin(\"jvm\") version \"2.0.0\"\n    application\n}\n\nrepositories {\n    mavenCentral()\n}\n\ndependencies {\n    implementation(kotlin(\"stdlib\"))\n    testImplementation(\"org.junit.jupiter:junit-jupiter:5.10.0\")\n    testRuntimeOnly(\"org.junit.platform:junit-platform-launcher\")\n}\n\ntests {\n    useJUnitPlatform()\n}\n[Apache Maven 3.10.3] ```json\n{\n  \"spec\": \"Apache Maven 3.10.3. Standard project structure: src/main/java, src/main/resources, src/test/java. Uses Maven Wrapper (mvnw) for reproducible builds. Requires Java 8+ (standard for 3.10.x).\",\n  \"code\": \"<project xmlns=\\\"http://maven.apache.org/POM/4.0.0\\\">\\n  <modelVersion>4.0.0</modelVersion>\\n  <groupId>com.example</groupId>\\n  <artifactId>maven-3.10.3-demo</artifactId>\\n  <version>1.0.0</version>\\n  <properties>\\n    <maven.compiler.source>11</maven.compiler.source>\\n    <maven.compiler.target>11</maven.compiler.target>\\n    <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>\\n  </properties>\\n  <dependencies>\\n    <dependency>\\n      <groupId>org.junit.jupiter</groupId>\\n      <artifactId>junit-jupiter-api</artifactId>\\n      <version>5.9.2</version>\\n      <scope>test</scope>\\n    </dependency>\\n  </dependencies>\\n  <build>\\n    <plugins>\\n      <plugin>\\n        <groupId>org.apache.maven.plugins</groupId>\\n        <artifactId>maven-compiler-plugin</artifactId>\\n        <version>3.10.1</version>\\n      </plugin>\\n      <plugin>\\n        <groupId>org.apache.maven.plugins</groupId>\\n        <artifactId>maven-surefire-plugin</artifactId>\\\n        <version>3.0.0-M7</version>\\n      </plugin>\\n    </plugins>\\n  </build>\\n</project>\",\n  \"tests\": \"Run tests using the wrapper: ./mvnw test. Ensure JUnit 5 is configured via the surefire plugin. Standard layout: src/test/java/com/example/AppTest.java.\",\n  \"review\": \"Verify .mvn/wrapper/maven-wrapper.properties contains: \\ndistributionUrl=https://repo1.maven.org/maven2/org/apache/maven/maven-wra\n[Spring Boot 3] Follow official Spring Boot 3 APIs and idioms (https://repo1.maven.org/maven2/org/springframework/boot/spring-boot-starter-parent/maven-metadata.xml, https://docs.spring.io/spring-boot/).",
+      "tests": "[Gradle 9.9.4] src/test/kotlin/MainTest.kt\nimport org.junit.jupiter.api.Test\nimport kotlin.test.assertTrue\n\nclass MainTest {\n    @Test\n    fun `test success`() {\n        assertTrue(true)\n    }\n}\n[Apache Maven 3.10.3] ```json\n{\n  \"spec\": \"Apache Maven 3.10.3. Standard project structure: src/main/java, src/main/resources, src/test/java. Uses Maven Wrapper (mvnw) for reproducible builds. Requires Java 8+ (standard for 3.10.x).\",\n  \"code\": \"<project xmlns=\\\"http://maven.apache.org/POM/4.0.0\\\">\\n  <modelVersion>4.0.0</modelVersion>\\n  <groupId>com.example</groupId>\\n  <artifactId>maven-3.10.3-demo</artifactId>\\n  <version>1.0.0</version>\\n  <properties>\\n    <maven.compiler.source>11</maven.compiler.source>\\n    <maven.compiler.target>11</maven.compiler.target>\\n    <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>\\n  </properties>\\n  <dependencies>\\n    <dependency>\\n      <groupId>org.junit.jupiter</groupId>\\n      <artifactId>junit-jupiter-api</artifactId>\\n      <version>5.9.2</version>\\n      <scope>test</scope>\\n    </dependency>\\n  </dependencies>\\n  <build>\\n    <plugins>\\n      <plugin>\\n        <groupId>org.apache.maven.plugins</groupId>\\n        <artifactId>maven-compiler-plugin</artifactId>\\n        <version>3.10.1</version>\\n      </plugin>\\n      <plugin>\\n        <groupId>org.apache.maven.plugins</groupId>\\n        <artifactId>maven-surefire-plugin</artifactId>\\\n        <version>3.0.0-M7</version>\\n      </plugin>\\n    </plugins>\\n  </build>\\n</project>\",\n  \"tests\": \"Run tests using the wrapper: ./mvnw test. Ensure JUnit 5 is configured via the surefire plugin. Standard layout: src/test/java/com/example/AppTest.java.\",\n  \"review\": \"Verify .mvn/wrapper/maven-wrapper.properties contains: \\ndistributionUrl=https://repo1.maven.org/maven2/org/apache/maven/maven-wra\n[Spring Boot 3] Use official idiomatic test setup compatible with Spring Boot 3.",
+      "verify": "[Gradle 9.9.4] Ensure 'testRuntimeOnly' for 'junit-platform-launcher' is present; without it, Gradle 9.x may fail to execute JUnit 5 tests. Verify 'gradlew' files are present in the root and 'gradle-wrapper.properties' points to 9.9.4.\n[Apache Maven 3.10.3] ```json\n{\n  \"spec\": \"Apache Maven 3.10.3. Standard project structure: src/main/java, src/main/resources, src/test/java. Uses Maven Wrapper (mvnw) for reproducible builds. Requires Java 8+ (standard for 3.10.x).\",\n  \"code\": \"<project xmlns=\\\"http://maven.apache.org/POM/4.0.0\\\">\\n  <modelVersion>4.0.0</modelVersion>\\n  <groupId>com.example</groupId>\\n  <artifactId>maven-3.10.3-demo</artifactId>\\n  <version>1.0.0</version>\\n  <properties>\\n    <maven.compiler.source>11</maven.compiler.source>\\n    <maven.compiler.target>11</maven.compiler.target>\\n    <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>\\n  </properties>\\n  <dependencies>\\n    <dependency>\\n      <groupId>org.junit.jupiter</groupId>\\n      <artifactId>junit-jupiter-api</artifactId>\\n      <version>5.9.2</version>\\n      <scope>test</scope>\\n    </dependency>\\n  </dependencies>\\n  <build>\\n    <plugins>\\n      <plugin>\\n        <groupId>org.apache.maven.plugins</groupId>\\n        <artifactId>maven-compiler-plugin</artifactId>\\n        <version>3.10.1</version>\\n      </plugin>\\n      <plugin>\\n        <groupId>org.apache.maven.plugins</groupId>\\n        <artifactId>maven-surefire-plugin</artifactId>\\\n        <version>3.0.0-M7</version>\\n      </plugin>\\n    </plugins>\\n  </build>\\n</project>\",\n  \"tests\": \"Run tests using the wrapper: ./mvnw test. Ensure JUnit 5 is configured via the surefire plugin. Standard layout: src/test/java/com/example/AppTest.java.\",\n  \"review\": \"Verify .mvn/wrapper/maven-wrapper.properties contains: \\ndistributionUrl=https://repo1.maven.org/maven2/org/apache/maven/maven-wra\n[Spring Boot 3] Verify generated code adheres to Spring Boot 3 APIs and avoids deprecated patterns.",
+      "review": "[Gradle 9.9.4] Ensure 'testRuntimeOnly' for 'junit-platform-launcher' is present; without it, Gradle 9.x may fail to execute JUnit 5 tests. Verify 'gradlew' files are present in the root and 'gradle-wrapper.properties' points to 9.9.4.\n[Apache Maven 3.10.3] ```json\n{\n  \"spec\": \"Apache Maven 3.10.3. Standard project structure: src/main/java, src/main/resources, src/test/java. Uses Maven Wrapper (mvnw) for reproducible builds. Requires Java 8+ (standard for 3.10.x).\",\n  \"code\": \"<project xmlns=\\\"http://maven.apache.org/POM/4.0.0\\\">\\n  <modelVersion>4.0.0</modelVersion>\\n  <groupId>com.example</groupId>\\n  <artifactId>maven-3.10.3-demo</artifactId>\\n  <version>1.0.0</version>\\n  <properties>\\n    <maven.compiler.source>11</maven.compiler.source>\\n    <maven.compiler.target>11</maven.compiler.target>\\n    <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>\\n  </properties>\\n  <dependencies>\\n    <dependency>\\n      <groupId>org.junit.jupiter</groupId>\\n      <artifactId>junit-jupiter-api</artifactId>\\n      <version>5.9.2</version>\\n      <scope>test</scope>\\n    </dependency>\\n  </dependencies>\\n  <build>\\n    <plugins>\\n      <plugin>\\n        <groupId>org.apache.maven.plugins</groupId>\\n        <artifactId>maven-compiler-plugin</artifactId>\\n        <version>3.10.1</version>\\n      </plugin>\\n      <plugin>\\n        <groupId>org.apache.maven.plugins</groupId>\\n        <artifactId>maven-surefire-plugin</artifactId>\\\n        <version>3.0.0-M7</version>\\n      </plugin>\\n    </plugins>\\n  </build>\\n</project>\",\n  \"tests\": \"Run tests using the wrapper: ./mvnw test. Ensure JUnit 5 is configured via the surefire plugin. Standard layout: src/test/java/com/example/AppTest.java.\",\n  \"review\": \"Verify .mvn/wrapper/maven-wrapper.properties contains: \\ndistributionUrl=https://repo1.maven.org/maven2/org/apache/maven/maven-wra\n[Spring Boot 3] Verify generated code adheres to Spring Boot 3 APIs and avoids deprecated patterns.",
+      "build": "[Gradle 9.9.4] 1. Generate wrapper: `gradle wrapper --gradle-version 9.9.4`\n2. Build project: `./gradlew build`\n3. Run tests: `./gradlew test`\n4. Verify properties: `gradle/wrapper/gradle-wrapper.properties` must contain `distributionUrl=https://services.gradle.org/distributions/gradle-9.9.4-bin.zip`\n[Apache Maven 3.10.3] Generate a complete root `pom.xml` declaring parent/dependencies, compiler/toolchain version, and test plugins (Maven 3.10.3).; Include full Maven Wrapper setup: executable Unix `mvnw`, Windows `mvnw.cmd`, and `.mvn/wrapper/maven-wrapper.properties` pinning the resolved Maven distributionUrl.; Ensure `./mvnw test` and `./mvnw verify` run cleanly from the repository root with standard `src/main/...` and `src/test/...` layouts.\n[Spring Boot 3] Generate all build manifests, wrapper scripts (when applicable), toolchain version pins, configuration files, entrypoints, and test setup needed to build and test the project cleanly from the workspace root."
+    },
+    "subtask_executions": [
+      {
+        "id": "T1",
+        "title": "Initialize Gradle Project",
+        "complexity": "SIMPLE",
+        "depends_on": [],
+        "target_files": [
+          "build.gradle.kts",
+          "settings.gradle.kts",
+          "gradlew.bat",
+          "gradle/wrapper/gradle-wrapper.properties"
+        ],
+        "status": "completed",
+        "model_name": "GEMMA",
+        "coder_type": "SPEC",
+        "generated_files": [
+          "build.gradle.kts",
+          "gradle/wrapper/gradle-wrapper.properties",
+          "gradlew",
+          "gradlew.bat",
+          "settings.gradle.kts"
+        ],
+        "error": ""
+      },
+      {
+        "id": "T2",
+        "title": "Configure Application Properties",
+        "complexity": "SIMPLE",
+        "depends_on": [
+          "T1"
+        ],
+        "target_files": [
+          "src/main/resources/application.yml"
+        ],
+        "status": "completed",
+        "model_name": "GEMMA",
+        "coder_type": "SPEC",
+        "generated_files": [
+          "src/main/resources/application.yml"
+        ],
+        "error": ""
+      },
+      {
+        "id": "T3",
+        "title": "Define Domain Entities and Enums",
+        "complexity": "SIMPLE",
+        "depends_on": [
+          "T2"
+        ],
+        "target_files": [
+          "src/main/java/com/example/projectmanager/model/Project.java",
+          "src/main/java/com/example/projectmanager/model/Task.java",
+          "src/main/java/com/example/projectmanager/model/TaskStatus.java"
+        ],
+        "status": "completed",
+        "model_name": "GEMMA",
+        "coder_type": "SPEC",
+        "generated_files": [
+          "src/main/java/com/example/projectmanager/model/Project.java",
+          "src/main/java/com/example/projectmanager/model/Task.java",
+          "src/main/java/com/example/projectmanager/model/TaskStatus.java"
+        ],
+        "error": ""
+      },
+      {
+        "id": "T4",
+        "title": "Create Repositories",
+        "complexity": "SIMPLE",
+        "depends_on": [
+          "T3"
+        ],
+        "target_files": [
+          "src/main/java/com/example/projectmanager/repository/ProjectRepository.java",
+          "src/main/java/com/example/projectmanager/repository/TaskRepository.java"
+        ],
+        "status": "completed",
+        "model_name": "GEMMA",
+        "coder_type": "SPEC",
+        "generated_files": [
+          "src/main/java/com/example/projectmanager/repository/ProjectRepository.java",
+          "src/main/java/com/example/projectmanager/repository/TaskRepository.java"
+        ],
+        "error": ""
+      },
+      {
+        "id": "T5",
+        "title": "Unit Test Repositories",
+        "complexity": "SIMPLE",
+        "depends_on": [
+          "T4"
+        ],
+        "target_files": [
+          "src/test/java/com/example/projectmanager/repository/ProjectRepositoryTest.java"
+        ],
+        "status": "completed",
+        "model_name": "GEMMA",
+        "coder_type": "SPEC",
+        "generated_files": [
+          "src/test/java/com/example/projectmanager/repository/ProjectRepositoryTest.java",
+          "src/test/java/com/example/projectmanager/repository/TaskRepositoryTest.java"
+        ],
+        "error": ""
+      },
+      {
+        "id": "T6",
+        "title": "Define DTOs",
+        "complexity": "SIMPLE",
+        "depends_on": [
+          "T3"
+        ],
+        "target_files": [
+          "src/main/java/com/example/projectmanager/dto/*.java"
+        ],
+        "status": "completed",
+        "model_name": "GEMMA",
+        "coder_type": "SPEC",
+        "generated_files": [
+          "src/main/java/com/example/projectmanager/dto/ProjectRequest.java",
+          "src/main/java/com/example/projectmanager/dto/ProjectResponse.java",
+          "src/main/java/com/example/projectmanager/dto/ProjectSummaryResponse.java",
+          "src/main/java/com/example/projectmanager/dto/TaskRequest.java",
+          "src/main/java/com/example/projectmanager/dto/TaskResponse.java",
+          "src/main/java/com/example/projectmanager/dto/TaskStatusUpdateRequest.java"
+        ],
+        "error": ""
+      },
+      {
+        "id": "T7",
+        "title": "Implement Global Exception Handler",
+        "complexity": "SIMPLE",
+        "depends_on": [
+          "T6"
+        ],
+        "target_files": [
+          "src/main/java/com/example/projectmanager/exception/GlobalExceptionHandler.java",
+          "src/main/java/com/example/projectmanager/exception/ResourceNotFoundException.java"
+        ],
+        "status": "completed",
+        "model_name": "GEMMA",
+        "coder_type": "SPEC",
+        "generated_files": [
+          "src/main/java/com/example/projectmanager/controller/ProjectController.java",
+          "src/main/java/com/example/projectmanager/controller/TaskController.java",
+          "src/main/java/com/example/projectmanager/exception/GlobalExceptionHandler.java",
+          "src/main/java/com/example/projectmanager/exception/ResourceNotFoundException.java",
+          "src/main/java/com/example/projectmanager/service/ProjectService.java",
+          "src/main/java/com/example/projectmanager/service/TaskService.java"
+        ],
+        "error": ""
+      },
+      {
+        "id": "T8",
+        "title": "Implement Project Service",
+        "complexity": "SIMPLE",
+        "depends_on": [
+          "T6",
+          "T4"
+        ],
+        "target_files": [
+          "src/main/java/com/example/projectmanager/service/ProjectService.java"
+        ],
+        "status": "completed",
+        "model_name": "GEMMA",
+        "coder_type": "SPEC",
+        "generated_files": [
+          "gradle/wrapper/gradle-wrapper.properties",
+          "gradlew",
+          "gradlew.bat",
+          "src/main/java/com/example/projectmanager/ProjectManagerApplication.java",
+          "src/test/java/com/example/projectmanager/service/ProjectServiceTest.java",
+          "src/test/java/com/example/projectmanager/service/TaskServiceTest.java"
+        ],
+        "error": ""
+      },
+      {
+        "id": "T9",
+        "title": "Implement Task Service",
+        "complexity": "SIMPLE",
+        "depends_on": [
+          "T6",
+          "T4"
+        ],
+        "target_files": [
+          "src/main/java/com/example/projectmanager/service/TaskService.java"
+        ],
+        "status": "completed",
+        "model_name": "GEMMA",
+        "coder_type": "SPEC",
+        "generated_files": [
+          "src/main/java/com/example/projectmanager/service/TaskService.java"
+        ],
+        "error": ""
+      },
+      {
+        "id": "T10",
+        "title": "Unit Test Services",
+        "complexity": "SIMPLE",
+        "depends_on": [
+          "T8",
+          "T9"
+        ],
+        "target_files": [
+          "src/test/java/com/example/projectmanager/service/ProjectServiceTest.java",
+          "src/test/java/com/example/projectmanager/service/TaskServiceTest.java"
+        ],
+        "status": "completed",
+        "model_name": "GEMMA",
+        "coder_type": "SPEC",
+        "generated_files": [
+          "src/test/java/com/example/projectmanager/service/ProjectServiceTest.java",
+          "src/test/java/com/example/projectmanager/service/TaskServiceTest.java"
+        ],
+        "error": ""
+      },
+      {
+        "id": "T11",
+        "title": "Implement Project Controller",
+        "complexity": "SIMPLE",
+        "depends_on": [
+          "T8"
+        ],
+        "target_files": [
+          "src/main/java/com/example/projectmanager/controller/ProjectController.java"
+        ],
+        "status": "completed",
+        "model_name": "GEMMA",
+        "coder_type": "SPEC",
+        "generated_files": [
+          "src/test/java/com/example/projectmanager/controller/ProjectControllerIntegrationTest.java",
+          "src/test/java/com/example/projectmanager/controller/TaskControllerIntegrationTest.java"
+        ],
+        "error": ""
+      },
+      {
+        "id": "T12",
+        "title": "Implement Task Controller",
+        "complexity": "SIMPLE",
+        "depends_on": [
+          "T9"
+        ],
+        "target_files": [
+          "src/main/java/com/example/projectmanager/controller/TaskController.java"
+        ],
+        "status": "completed",
+        "model_name": "GEMMA",
+        "coder_type": "SPEC",
+        "generated_files": [
+          "src/test/java/com/example/projectmanager/controller/TaskControllerIntegrationTest.java"
+        ],
+        "error": ""
+      },
+      {
+        "id": "T13",
+        "title": "Project Integration Tests",
+        "complexity": "SIMPLE",
+        "depends_on": [
+          "T11"
+        ],
+        "target_files": [
+          "src/test/java/com/example/projectmanager/controller/ProjectControllerIntegrationTest.java"
+        ],
+        "status": "completed",
+        "model_name": "GEMMA",
+        "coder_type": "SPEC",
+        "generated_files": [
+          "gradle/wrapper/gradle-wrapper.properties",
+          "gradlew",
+          "gradlew.bat",
+          "src/test/java/com/example/projectmanager/controller/ProjectControllerIntegrationTest.java",
+          "src/test/java/com/example/projectmanager/controller/TaskControllerIntegrationTest.java"
+        ],
+        "error": ""
+      },
+      {
+        "id": "T14",
+        "title": "Task Integration Tests",
+        "complexity": "SIMPLE",
+        "depends_on": [
+          "T12"
+        ],
+        "target_files": [
+          "src/test/java/com/example/projectmanager/controller/TaskControllerIntegrationTest.java"
+        ],
+        "status": "completed",
+        "model_name": "GEMMA",
+        "coder_type": "SPEC",
+        "generated_files": [
+          "src/test/java/com/example/projectmanager/controller/TaskControllerIntegrationTest.java"
+        ],
+        "error": ""
+      }
+    ],
+    "qa_report": {
+      "passed": true,
+      "compiled": true,
+      "built": true,
+      "tests_passed": true,
+      "compile_command": "",
+      "build_command": "",
+      "test_command": "gradle test",
+      "exit_code": 0,
+      "tests_run": 21,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "timed_out": false,
+      "duration_seconds": 5.072,
+      "summary": "All 21 test(s) passed (skipped=0)."
+    }
+  }
+]

@@ -1,0 +1,18 @@
+# Todo Progress for task: build-a-java-21-spring-ce6e2d (coder)
+
+- [x] T1: Initialize Gradle Project [SIMPLE] (depends: none)
+- [x] T2: Configure Application Properties [SIMPLE] (depends: T1)
+- [x] T3: Define Domain Entities and Enums [SIMPLE] (depends: T2)
+- [x] T4: Create Repositories [SIMPLE] (depends: T3)
+- [x] T5: Unit Test Repositories [SIMPLE] (depends: T4)
+- [x] T6: Define DTOs [SIMPLE] (depends: T3)
+- [x] T7: Implement Global Exception Handler [SIMPLE] (depends: T6)
+- [x] T8: Implement Project Service [SIMPLE] (depends: T6, T4)
+- [x] T9: Implement Task Service [SIMPLE] (depends: T6, T4)
+- [x] T10: Unit Test Services [SIMPLE] (depends: T8, T9)
+- [x] T11: Implement Project Controller [SIMPLE] (depends: T8)
+- [x] T12: Implement Task Controller [SIMPLE] (depends: T9)
+- [x] T13: Project Integration Tests [SIMPLE] (depends: T11)
+- [x] T14: Task Integration Tests [SIMPLE] (depends: T12)
+- [ ] Nudge requirement: You have not completed all the steps in the plan. Here is the feedback on what i
+- [ ] Nudge requirement: The QA Engineer ran compile, build, and automated tests (or reviewed testability
